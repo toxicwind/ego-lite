@@ -20,6 +20,8 @@ import { installStaleEgoBrowserGuard } from "./skill-migration.js";
 import { emitUpdateNotice } from "./update-notice.js";
 import { installPageContextGuard } from "./page-context-guard.js";
 import { disposeDownloadArtifacts } from "./driver/downloads.js";
+import { getOverlayStatus, setOverlayMode, getOverlayConfig, getOverlayBudget, applyOverlayEnvOverrides } from "./overlay-api.js";
+import { patchLocalState, applyRuntimePatch, applyQuickFix, generateOverlaySwitches, getRecommendedSwitches, getLocalStatePath } from "./driver/overlay-quickfix.js";
 
 type HelperFunction = (...args: unknown[]) => unknown;
 type EgoRuntime = Record<string, unknown> & {
@@ -39,6 +41,8 @@ type InstallEgoSdkOptions = {
 };
 
 export * from "./helpers.js";
+export { getOverlayStatus, setOverlayMode, getOverlayConfig, getOverlayBudget, applyOverlayEnvOverrides } from "./overlay-api.js";
+export { patchLocalState, applyRuntimePatch, applyQuickFix, generateOverlaySwitches, getRecommendedSwitches, getLocalStatePath } from "./driver/overlay-quickfix.js";
 export { runMain } from "./run.js";
 
 /** Release native callbacks before the host discards an embedded Node context. */
